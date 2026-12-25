@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050607"><title>VeloBot — Winter AI</title><style>
 :root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:#050607;color:#f5f7fa;min-height:100svh;overflow:hidden}#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}.app{height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #ffffff12;background:#070809d9;backdrop-filter:blur(16px);z-index:3}.brand{display:flex;gap:11px;align-items:center;font-size:17px;font-weight:650;letter-spacing:-.5px}.flake{color:#dcecff;font-size:22px;text-shadow:0 0 18px #b7d8ff}.status{font-size:11px;color:#a9b7c7;border:1px solid #ffffff18;border-radius:99px;padding:6px 10px}.layout{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 22px;z-index:2}.welcome{margin:auto 0 22px;padding:0 0 0 2px}.welcome h1{font-size:clamp(30px,6vw,48px);font-weight:550;letter-spacing:-2px;margin:0 0 12px}.welcome p{color:#87909d;font-size:15px;margin:0}.messages{flex:1;overflow:auto;padding:36px 2px 20px;scrollbar-width:thin;scrollbar-color:#333 transparent}.msg{max-width:760px;margin:0 auto 24px;line-height:1.65;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{color:#f5f7fa;background:#14171b;border:1px solid #ffffff12;border-radius:18px 18px 5px 18px;padding:13px 16px;width:fit-content;max-width:min(78%,650px);margin-left:auto}.msg.bot{color:#e2e6eb}.composer-wrap{position:relative;margin:0 auto 24px;width:100%;max-width:850px;transform:translate3d(var(--tilt-x,0px),var(--tilt-y,0px),0);transition:transform .16s ease-out;z-index:4}.snowbank{position:absolute;left:10px;right:10px;top:-5px;height:var(--pile,0px);pointer-events:none;filter:drop-shadow(0 -2px 5px #eaf5ff40);z-index:2}.snowbank:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff 0%,#dce8f5 65%,#b9c9dc 100%);border-radius:50% 45% 8px 8px;clip-path:polygon(0 100%,0 65%,5% 55%,11% 65%,18% 40%,26% 60%,35% 35%,43% 55%,51% 30%,60% 52%,68% 36%,77% 58%,85% 32%,93% 57%,100% 45%,100% 100%)}.composer{position:relative;background:#111418;border:1px solid #ffffff20;border-radius:23px;padding:18px 17px 13px;box-shadow:0 18px 65px #000b,0 0 30px #b9d7ff08;z-index:1}.composer textarea{display:block;width:100%;resize:none;min-height:35px;max-height:180px;background:transparent;border:0;outline:0;color:#f4f6f9;font:15px/1.55 inherit;letter-spacing:.1px}.composer textarea::placeholder{color:#727c89}.tools{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.hint{font-size:11px;color:#68727f}.actions{display:flex;align-items:center;gap:9px}.tilt,.send{border:1px solid #ffffff1c;color:#eaf1fa;background:#20252c;border-radius:12px;height:36px;padding:0 12px;font-size:12px;cursor:pointer}.send{width:37px;padding:0;background:#eaf2fc;color:#111820;border:0;font-size:17px;font-weight:700}.send:disabled{opacity:.45;cursor:default}.tilt:disabled{opacity:.55;cursor:wait}.status{max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot{text-align:center;color:#535d69;font-size:10px;padding-bottom:15px;z-index:2}.empty{display:none}.snowglow{position:fixed;width:500px;height:500px;left:50%;top:38%;transform:translate(-50%,-50%);background:radial-gradient(circle,#17202c22,transparent 68%);pointer-events:none}
 @media(max-width:600px){.top{height:58px;padding:0 17px}.layout{padding:0 14px}.welcome{margin-bottom:18px}.welcome h1{letter-spacing:-1.4px}.composer-wrap{margin-bottom:14px}.composer{border-radius:20px;padding:15px 14px 11px}.hint{max-width:150px;line-height:1.3}.foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}.msg.user{max-width:88%}}
-</style></head><body><canvas id="snow"></canvas><div class="snowglow"></div><div class="app"><header class="top"><div class="brand"><span class="flake">❄</span><span>VeloBot</span></div><div class="status" id="aiStatus">Custom response engine · Ready</div></header><main class="layout"><section class="welcome" id="welcome"><h1>Good evening.</h1><p>What’s on your mind?</p></section><section class="messages" id="messages" aria-live="polite"></section><div class="composer-wrap" id="composerWrap"><div class="snowbank" id="snowbank"></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message VeloBot…" autocomplete="off"></textarea><div class="tools"><span class="hint" id="hint">A little snow makes everything better.</span><div class="actions"><button class="tilt" id="tiltBtn" type="button">Enable tilt</button><button class="send" id="send" aria-label="Send message">↑</button></div></div></form></div><footer class="foot">VeloBot can make mistakes. Check important information.</footer></main></div>
+</style></head><body><canvas id="snow"></canvas><div class="snowglow"></div><div class="app"><header class="top"><div class="brand"><span class="flake">❄</span><span>VeloBot</span></div><div class="status" id="aiStatus">Built-in mode · Google Search not connected</div></header><main class="layout"><section class="welcome" id="welcome"><h1>Good evening.</h1><p>What’s on your mind?</p></section><section class="messages" id="messages" aria-live="polite"></section><div class="composer-wrap" id="composerWrap"><div class="snowbank" id="snowbank"></div><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message VeloBot…" autocomplete="off"></textarea><div class="tools"><span class="hint" id="hint">A little snow makes everything better.</span><div class="actions"><button class="tilt" id="tiltBtn" type="button">Enable tilt</button><button class="send" id="send" aria-label="Send message">↑</button></div></div></form></div><footer class="foot">VeloBot can make mistakes. Check important information.</footer></main></div>
 <script src="./brain.js"></script>
 <script>
 const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d'),wrap=document.getElementById('composerWrap'),bank=document.getElementById('snowbank'),prompt=document.getElementById('prompt'),form=document.getElementById('chatForm'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),send=document.getElementById('send'),tiltBtn=document.getElementById('tiltBtn'),hint=document.getElementById('hint');
@@ -19,18 +19,46 @@ async function enableTilt(){if(!('DeviceOrientationEvent'in window)){hint.textCo
 tiltBtn.addEventListener('click',enableTilt);
 prompt.addEventListener('input',()=>{prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,180)+'px';send.disabled=!prompt.value.trim()||busy});
 function addMessage(text,who){let el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;welcome.style.display='none';}
-async function answerLocally(userText,output){
+async function answerWithGoogle(userText,output){
  chatHistory.push({role:'user',content:userText});
- const answer=window.VeloBrain.respond(userText,chatHistory.slice(-10));
- output.textContent=answer;
- chatHistory.push({role:'assistant',content:answer});
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:userText,history:chatHistory.slice(-8)})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Google Search is unavailable.');
+  output.textContent=data.reply||'I could not find a useful answer.';
+  if(Array.isArray(data.sources)&&data.sources.length){
+   const sourceBox=document.createElement('div');sourceBox.className='sources';
+   sourceBox.style.cssText='margin-top:14px;padding-top:11px;border-top:1px solid #ffffff18;font-size:12px;color:#aab5c3';
+   const label=document.createElement('div');label.textContent='Sources from Google Search';label.style.cssText='font-weight:650;margin-bottom:7px;color:#dce5ef';sourceBox.appendChild(label);
+   data.sources.forEach(source=>{
+    if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;
+    const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;
+    link.style.cssText='display:block;color:#b9d3f2;text-decoration:none;margin:5px 0;overflow-wrap:anywhere';
+    sourceBox.appendChild(link);
+   });
+   output.appendChild(sourceBox);
+  }
+  if(typeof data.suggestions==='string'&&data.suggestions){
+   const frame=document.createElement('iframe');frame.title='Google Search suggestions';frame.sandbox='allow-scripts allow-popups allow-popups-to-escape-sandbox';frame.referrerPolicy='no-referrer';frame.srcdoc=data.suggestions;
+   frame.style.cssText='display:block;width:100%;height:92px;border:0;border-radius:12px;margin-top:12px;background:transparent';
+   output.appendChild(frame);
+  }
+  aiStatus.textContent='Google Search · Live';
+  chatHistory.push({role:'assistant',content:data.reply||''});
+ }catch(error){
+  const answer=window.VeloBrain.respond(userText,chatHistory.slice(-10));
+  output.textContent=answer;
+  const note=document.createElement('div');note.textContent='Web search is not connected right now, so this answer uses VeloBot’s built-in knowledge.';note.style.cssText='margin-top:10px;color:#8492a3;font-size:12px';output.appendChild(note);
+  aiStatus.textContent='Built-in mode · Google Search setup needed';
+  chatHistory.push({role:'assistant',content:answer});
+ }
  chatHistory=chatHistory.slice(-10);
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();const text=prompt.value.trim();if(!text||busy)return;
  addMessage(text,'user');prompt.value='';prompt.style.height='auto';send.disabled=true;busy=true;
  const placeholder=document.createElement('div');placeholder.className='msg bot';placeholder.textContent='Thinking…';messages.appendChild(placeholder);messages.scrollTop=messages.scrollHeight;
- try{await answerLocally(text,placeholder);}
+ try{await answerWithGoogle(text,placeholder);}
  catch(err){placeholder.textContent='VeloBot ran into a problem: '+err.message;}
  finally{busy=false;send.disabled=!prompt.value.trim();prompt.focus();}
 });
